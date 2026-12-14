@@ -15,14 +15,13 @@
 
 ## 確かめて直す
 
-リポジトリ直下で下の準備コマンドを使い、課題フォルダ直下の `answer.py` を開きます。説明と修正前のコードが入っています。既存の回答は上書きしません。
+[answer.py](answer.py) を開き、リポジトリ直下から次のコマンドでテストします。
 
 ```sh
-python3 python/course/start.py 002
 python3 python/course/002-minutes/test_answer.py
 ```
 
-最初の失敗は想定どおりです。`answer.py` の関数名と引数名を保ち、必要な箇所を修正してください。引数と戻り値に型ヒントも付けます。リポジトリ直下で `python3 python/course/002-minutes/test_answer.py` を再実行してください。
+修正前のコードではテストが失敗します。`answer.py` の関数名と引数名を保ち、必要な箇所を修正してください。引数と戻り値に型ヒントも付けます。リポジトリ直下で `python3 python/course/002-minutes/test_answer.py` を再実行してください。
 
 ## 提出
 

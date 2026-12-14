@@ -29,7 +29,7 @@ def check(count_goal_days):
 
 if __name__ == "__main__":
     if not Path(__file__).with_name("answer.py").is_file():
-        raise SystemExit("リポジトリ直下で python3 python/course/start.py 003 を実行してください。")
+        raise SystemExit("課題フォルダに answer.py がありません。Git で管理されているファイルを確認してください。")
     from answer import count_goal_days
 
     try:

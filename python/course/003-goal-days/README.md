@@ -16,8 +16,7 @@
 - `count_goal_days([], 20)` → 0（int）
 
 ## 実装と確認
-初回のみ `python3 python/course/start.py 003` で準備できます。既存の解答は保持されます。
-課題直下の answer.py で関数の raise 行を自分の処理に置き換えます。
+[answer.py](answer.py) を開き、関数の `raise` 行を自分の処理に置き換えます。
 必要なら Python 公式チュートリアル https://docs.python.org/ja/3/tutorial/controlflow.html で「for 文」「if 文」を検索してください。
 リポジトリ直下で実行します。
 

@@ -10,7 +10,5 @@
 .env*
 *.sqlite*
 *.db
-/python/course/**/answer.py
-!/python/course/*/starter/answer.py
 /python/course/**/notes.*
 /python/course/**/local/

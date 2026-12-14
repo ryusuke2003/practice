@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 if not Path(__file__).with_name("answer.py").is_file():
-    raise SystemExit("同じフォルダに answer.py を作り、page_count を実装してください。")
+    raise SystemExit("リポジトリ直下で python3 python/course/start.py 001 を実行してください。")
 
 from answer import page_count
 

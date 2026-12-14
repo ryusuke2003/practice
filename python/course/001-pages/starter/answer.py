@@ -13,7 +13,7 @@
 # テスト（リポジトリ直下）: python3 python/course/001-pages/test_answer.py
 # 自己確認: 整数を返しているか。割り切れる場合と1件余る場合の違いは何か。
 # 提出: answer.py のコード、テスト結果、関数を選んだ理由をチャットに送る。
-# answer.py はプッシュしない。
+# 作業するのは課題フォルダ直下の answer.py。プッシュしない。
 
 def page_count(total, per_page):
     pass  # ここから実装する

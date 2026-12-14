@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 if not Path(__file__).with_name("answer.py").is_file():
-    raise SystemExit("同じフォルダで cp -n before.py answer.py を実行してください。")
+    raise SystemExit("リポジトリ直下で python3 python/course/start.py 002 を実行してください。")
 
 from answer import total_minutes
 

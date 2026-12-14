@@ -2,3 +2,14 @@
 !/go/README.template.md
 /python/*
 !/python/README.template.md
+!/python/course/
+!/python/progress.md
+**/__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.sqlite*
+*.db
+/python/course/**/answer.py
+/python/course/**/notes.*
+/python/course/**/local/

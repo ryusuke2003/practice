@@ -1,4 +1,4 @@
 interface:
-  display_name: "Go/Python Daily Practice"
-  short_description: "Track progress and generate daily Go/Python drills"
-  default_prompt: "Use $daily-go-python-practice to create today’s Go and Python practice problems from my learning logs."
+  display_name: "Python 実装練習"
+  short_description: "前回の実装と復習予定から次の Python 課題を選び、テストで確認する"
+  default_prompt: "Use $daily-go-python-practice to resume the current Python exercise in practice or select one from python/progress.md."

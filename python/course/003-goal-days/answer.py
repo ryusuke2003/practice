@@ -31,4 +31,25 @@ from __future__ import annotations
 
 
 def count_goal_days(minutes: list[int], goal: int) -> int:
-    raise NotImplementedError
+    count = 0
+    for minute in minutes:
+        if goal <= minute:
+            count += 1
+        else:
+            continue
+    return count
+
+# minutes: list[int] = [ 30, 100, 50 ]
+# goal: int = 40
+#期待値はint型で2
+
+# 模範解答
+# def count_goal_days(minutes: list[int], goal: int) -> int:
+#     count = 0
+#     for minute in minutes:
+#         if minute >= goal:
+#             count += 1
+#     return count
+#
+# 目標と同じ日も数える。条件を満たさない日はそのまま次の反復に進む。
+# 模範解答ここまで

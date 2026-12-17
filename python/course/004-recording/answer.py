@@ -34,6 +34,19 @@
 # 参照した公式ページのURL、選んだ関数が端数をどう扱うか、戻り値の型と119秒・120秒の違いを添えてください。
 # local 内のファイルは Git の対象外です。分かれば所要時間とヒントの有無も教えてください。
 
+from math import floor
 
 def completed_minutes(seconds: int) -> int:
-    raise NotImplementedError
+    return floor(seconds/60)
+
+# 模範解答
+# from math import floor
+#
+# def completed_minutes(seconds: int) -> int:
+#     return floor(seconds / 60)
+#
+# / の結果は float。floor はその値以下の最大の整数を返す。
+# 119秒は1分59秒、120秒で初めて2分になる。
+# この範囲の整数なら seconds // 60 も同じ整数を返し、浮動小数点を経由しない。
+# 今回は math を使う指定があるため floor を選ぶ。
+# 模範解答ここまで

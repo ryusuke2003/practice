@@ -13,6 +13,9 @@
 # 桁数が違う2つの入力で、今の関数が仕様と違う結果を返す組を1つ選びます。
 # その組について引数の値と型、修正前の戻り値の予想と型、仕様上の期待値と型をメモします。
 #
+# requsted: str = "30", capacity: str = "200"
+# 戻り値の予想はfalse,bool型　期待値はtrue,bool型
+#
 # ## 2　自分のテストを書く（10分）
 # answer.py 末尾の pass を消し、同じ字下げ（空白4つ）で次の2件を書きます。import は不要です。
 # - 1件目は上で選んだ不具合の再現例です。
@@ -42,10 +45,28 @@
 # 必要なら Python 公式資料で「文字列の比較」「型注釈」「assert 文」を調べ、使った資料やヒントも教えてください。
 
 
-def can_join(requested, capacity):
-    return requested <= capacity
+def can_join(requested: int, capacity:int) -> bool:
+    return int(requested) <= int(capacity)
 
 
 if __name__ == "__main__":
-    # ここに再現例と境界例の2件を書きます。pass のままでは何も検証されません。
-    pass
+   expected = True
+   actual = can_join("30", "200")
+   assert actual == expected
+   assert type(actual) is bool
+
+   expected = True
+   actual = can_join(29, 30)
+   assert actual == expected
+   assert type(actual) is bool
+
+# 模範解答
+# def can_join(requested: str, capacity: str) -> bool:
+#     return int(requested) <= int(capacity)
+#
+# 文字列は左から比べ、最初に違う文字で順序が決まる。
+# "30" と "200" は先頭の "3" が "2" より大きいので、変換前は False。
+# 引数は仕様どおり str で受け取り、int に変換して人数を比較する。
+# 型ヒントは受け取る型と返す型を示す。変換は int() が行う。
+# 境界テストにも can_join("29", "30") のように文字列を渡す。
+# 模範解答ここまで

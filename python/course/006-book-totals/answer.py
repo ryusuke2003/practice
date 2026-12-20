@@ -36,8 +36,32 @@
 
 
 def summarize_reading_by_book(records):
-    raise NotImplementedError
-
+    result = {}
+    for title, page in records:
+        if title not in result.keys():
+            result[title] = int(page)
+        else:
+            result[title] += int(page)
+    return result
+        
 
 if __name__ == "__main__":
     pass
+
+
+# 模範解答
+# def summarize_reading_by_book(
+#     records: list[tuple[str, str]],
+# ) -> dict[str, dict[str, int]]:
+#     result = {}
+#     for title, page in records:
+#         if title not in result:
+#             result[title] = {"pages": 0, "sessions": 0}
+#         result[title]["pages"] += int(page)
+#         result[title]["sessions"] += 1
+#     return result
+#
+# 初めて出てきた本に、合計と回数を入れる辞書を作る。
+# 各記録で同じ2項目を更新するので、0ページでも回数は1増える。
+# 入力のページ数は文字列で、加算する前に整数に変換する。
+# 模範解答ここまで

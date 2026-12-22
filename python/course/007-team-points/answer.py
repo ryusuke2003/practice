@@ -1,31 +1,41 @@
 # 007 チームごとの得点を集計する
-# 2026-12-21・Python・約10〜15分。実行結果を予測してからコードを修正します。
-#
-# summarize_team_points(records) は、(チーム名, 得点) の組のリストを受け取り、
-# チーム名ごとに {"points": 合計得点, "games": 試合数} を持つ辞書を返します。
-# チーム名は空でない文字列、得点は0以上の整数です。0点でも1試合と数えます。
-# 同じチームの記録が離れていてもまとめます。得点と試合数はどちらも整数です。
-# 入力は先頭から一度たどり、変更しません。仕様外の入力への対応は不要です。
+# summarize_team_points を、チームごとの合計得点と試合数を返すように直す。
 #
 # summarize_team_points([("青", 0), ("赤", 4), ("青", 4)])
 # → {"青": {"points": 4, "games": 2}, "赤": {"points": 4, "games": 1}}
-# summarize_team_points([]) → {}
 #
-# 1. 実行前に、1件目 ("青", 0) を処理するときの totals の値と、どの行まで進むかを予測します。
-# 2. python3 python/course/007-team-points/test_answer.py で予測を確かめます。
-#    必要なら help(dict) でキーを読む操作と値を代入する操作を確認します。
-# 3. このファイルを修正し、同じテストを実行します。例の1件目と3件目の処理直後の
-#    totals["青"] の値を確かめます。
+# 1 組が 1 試合。0 点も数え、離れている同じチームの記録もまとめる。
+# 空なら {} を返す。入力は変更せずに 1 周で処理する。
+# チーム名は空でない文字列、得点は 0 以上の整数。集計値はどちらも整数で返す。
 #
-# 「採点して」と一緒に、修正前の予測と原因、修正後のテスト結果を共有してください。
+# 1. 実行前に、最初の試合で totals がどうなるか、どの行まで進むかを予想する。
+# 2. 下のテストで確かめ、関数を直して同じテストを通す。
+# 3. 修正後、例の 1 件目と 3 件目の処理直後の totals["青"] を確認する。
+#
+# python3 python/course/007-team-points/test_answer.py
+# 「採点して」と一緒に、最初の予想・エラーの原因・修正後のテスト結果を伝える。
 
 
 def summarize_team_points(records):
     totals = {}
     for team, points in records:
         if team not in totals:
+            totals[team] = {}
             totals[team]["points"] = 0
             totals[team]["games"] = 0
         totals[team]["points"] += points
         totals[team]["games"] += 1
     return totals
+
+
+# 模範解答
+# 初登場のチームは、先に合計得点と試合数を持つ辞書を登録する。
+# def summarize_team_points(records):
+#     totals = {}
+#     for team, points in records:
+#         if team not in totals:
+#             totals[team] = {"points": 0, "games": 0}
+#         totals[team]["points"] += points
+#         totals[team]["games"] += 1
+#     return totals
+# 模範解答ここまで

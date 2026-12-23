@@ -16,4 +16,28 @@
 
 
 def first_study_records(records):
-    raise NotImplementedError
+    list = set()
+    answer = []
+    for record in records:
+        if record[0] not in list:
+            answer.append(record)
+        list.add(record[0])
+    return answer
+
+
+# 模範解答
+# def first_study_records(
+#     records: list[tuple[str, int]],
+# ) -> list[tuple[str, int]]:
+#     seen_subjects = set()
+#     first_records = []
+#     for record in records:
+#         subject = record[0]
+#         if subject not in seen_subjects:
+#             seen_subjects.add(subject)
+#             first_records.append(record)
+#     return first_records
+#
+# 集合には見た科目名を入れ、重複の判定に使う。
+# 初めて見たときだけ記録をリストに追加すると、入力での初出順を保てる。
+# 模範解答ここまで

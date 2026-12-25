@@ -5,7 +5,7 @@ description: practice の「問題作って」「次の問題」「採点して�
 
 # 1 回 1 問の実装練習
 
-言語指定なしは Python のみ。README.md の順序と python/progress.md の現状・履歴・復習表、現在の課題を読む。端末に旧 python/README.md があれば証拠を参考にするが、公開・上書きしない。旧形式（- ログ形式: 2）の点数は項目ごとに解釈する。Go 明示時だけ go/README.md を使い、なければ go/README.template.md の日付を置換してローカルに作る。Go の課題は go/exercises/NNN-topic/main.go にコメントだけ書く。両言語の記録を混ぜない。
+言語指定なしは Python のみ。README.md の順序と python/progress.md の現状・履歴・復習表、現在の課題を読む。端末に旧 python/README.md があれば証拠を参考にするが、公開・上書きしない。旧形式（- ログ形式: 2）の点数は項目ごとに解釈する。Go 明示時は、既存の go/README.md があればローカルの進捗確認に使う。Go の課題は go/exercises/NNN-topic/main.go にコメントだけ書く。両言語の記録を混ぜない。
 
 ## 次の 1 問
 

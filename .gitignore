@@ -1,7 +1,5 @@
 /go/*
-!/go/README.template.md
 /python/*
-!/python/README.template.md
 !/python/course/
 !/python/progress.md
 **/__pycache__/

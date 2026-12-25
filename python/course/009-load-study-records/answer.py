@@ -6,13 +6,14 @@
 # パスは文字列。UTF-8 のファイルを読み取り専用で開き、読み込み後は閉じる。
 # json.load で読み込む。JSON は配列で、各要素の subject は文字列、minutes は 0 以上の整数。
 # (科目名, 分数) に変換して元の順で返す。同じ科目や 0 分の記録も残す。空なら []。
-# ファイルがなければ open が FileNotFoundError を、JSON の構文が壊れていれば
-# json.load が json.JSONDecodeError を出す。例外はそのまま呼び出し元に伝える。
 # 構文が正しければ、指定どおりの形と型が入っている前提でよい。
 # 引数と戻り値に型ヒントを書く。
 #
 # python3 python/course/009-load-study-records/test_answer.py
 # 配布テストが一時ファイルを用意してパスを渡し、戻り値や例外の種類を確認する。
+# エラー時のために try / except や raise を追加する必要はない。
+# ファイルがなければ open が FileNotFoundError を、JSON の構文が壊れていれば
+# json.load が json.JSONDecodeError を出す。その例外は自動でテスト側に届く。
 # 読み込んだ直後の 1 件と、関数が返す 1 件の型を確認する。
 # 「採点して」と一緒に、テスト結果、確認した型、参考資料の URL と選んだ理由を伝える。
 #
@@ -20,7 +21,6 @@
 # encoding と with を探す。https://docs.python.org/ja/3/tutorial/inputoutput.html#reading-and-writing-files
 
 import json
-import os
 
 def load_study_records(path: str) -> list:
     with open(path, "r", encoding="utf-8") as f:

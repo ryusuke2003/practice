@@ -17,13 +17,37 @@
 # 「採点して」と一緒に、最初の予想、どの処理で ValueError が出るか、テスト結果を伝える。
 
 
-def load_study_lines(path: str) -> list:
+def load_study_lines(path: str) -> list[tuple[str, int]]:
     records = []
     with open(path, "r", encoding="utf-8") as file:
         try:
             for line in file:
                 subject, minutes = line.split(",")
-                records.append((subject, int(minutes)))
+                minutes = minutes.rstrip('\n')
+                try:
+                    if type(int(minutes)) is int:
+                        records.append((subject, int(minutes)))
+                except:
+                     ValueError
+                     pass
         except ValueError:
             pass
     return records
+
+
+# 模範解答
+# def load_study_lines(path: str) -> list[tuple[str, int]]:
+#     records = []
+#     with open(path, "r", encoding="utf-8") as file:
+#         for line in file:
+#             subject, minutes_text = line.split(",")
+#             try:
+#                 minutes = int(minutes_text)
+#             except ValueError:
+#                 continue
+#             records.append((subject, minutes))
+#     return records
+#
+# int() の変換で ValueError が出た行だけ飛ばし、次の行へ進む。
+# 変換は各行で一度だけ行う。ファイルがなければ open の例外がそのまま届く。
+# 模範解答ここまで

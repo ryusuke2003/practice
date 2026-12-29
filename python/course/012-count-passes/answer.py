@@ -18,4 +18,27 @@
 
 
 def count_passes(scores: list[str], pass_mark: int) -> int:
-    raise NotImplementedError
+    count = 0
+    for score in scores:
+        try:
+            if int(score) >= pass_mark:
+                count += 1
+        except ValueError:
+            pass
+    return count
+
+
+# 模範解答
+# def count_passes(scores: list[str], pass_mark: int) -> int:
+#     count = 0
+#     for score in scores:
+#         try:
+#             points = int(score)
+#         except ValueError:
+#             continue
+#         if points >= pass_mark:
+#             count += 1
+#     return count
+#
+# try は整数変換だけを囲む。変換できなければ continue で比較を飛ばして次の人へ進む。
+# 模範解答ここまで

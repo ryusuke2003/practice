@@ -26,9 +26,41 @@
 import sys
 
 
-def main(args):
-    raise NotImplementedError
-
-
+def main(args: list[str]) -> None:
+    count = 0
+    sum = 0
+    for arg in args:
+        try:
+            time = int(arg)
+            if time >= 0:
+                count += 1
+                sum += time
+        except ValueError:
+            continue
+    if count == 0 and sum == 0:
+        print(0, 0)
+    else:
+        print(count, sum)
+        
 if __name__ == "__main__":
     main(sys.argv[1:])
+
+
+# 模範解答
+# def main(args: list[str]) -> None:
+#     count = 0
+#     total = 0
+#     for arg in args:
+#         try:
+#             minutes = int(arg)
+#         except ValueError:
+#             continue
+#         if minutes < 0:
+#             continue
+#         count += 1
+#         total += minutes
+#     print(count, total)
+#
+# 変換に失敗したら continue で今回の集計を飛ばす。pass だとそのまま下の判定に進む。
+# 有効な記録がなければ count と total はどちらも 0 のままなので、表示は最後の 1 回でよい。
+# 模範解答ここまで

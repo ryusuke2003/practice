@@ -61,6 +61,8 @@ if __name__ == "__main__":
 #         total += minutes
 #     print(count, total)
 #
-# 変換に失敗したら continue で今回の集計を飛ばす。pass だとそのまま下の判定に進む。
+# int("-3") は成功する。負の数は minutes < 0 で除くので、-3 -1 10 の表示は 1 10。
+# int("欠席") は ValueError を出す。continue は今回の残りを飛ばして次の引数へ進む。
+# ここで pass にすると、変換に失敗しても下の minutes < 0 の判定に進んでしまう。
 # 有効な記録がなければ count と total はどちらも 0 のままなので、表示は最後の 1 回でよい。
 # 模範解答ここまで

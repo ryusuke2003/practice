@@ -13,7 +13,7 @@ class Subject:
 
 def study_totals(records: list[tuple[str, str]]) -> tuple[Subject, Subject]:
     math = Subject()
-    english = math
+    english = Subject()
     math.minutes = 0
     english.minutes = 0
 
@@ -30,3 +30,29 @@ def study_totals(records: list[tuple[str, str]]) -> tuple[Subject, Subject]:
             english.minutes += minutes
 
     return math, english
+
+
+# 模範解答
+# def study_totals(records: list[tuple[str, str]]) -> tuple[Subject, Subject]:
+#     math = Subject()
+#     english = Subject()
+#     math.minutes = 0
+#     english.minutes = 0
+#
+#     for name, raw_minutes in records:
+#         try:
+#             minutes = int(raw_minutes)
+#         except ValueError:
+#             continue
+#         if minutes < 0:
+#             continue
+#         if name == "数学":
+#             math.minutes += minutes
+#         else:
+#             english.minutes += minutes
+#
+#     return math, english
+#
+# english = math では両方の名前が同じインスタンスを指し、15分と10分が同じ minutes に加わる。
+# Subject() を科目ごとに呼ぶと、片方の minutes を変えてももう片方は変わらない。
+# 模範解答ここまで

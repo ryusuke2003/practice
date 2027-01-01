@@ -55,4 +55,6 @@ def study_totals(records: list[tuple[str, str]]) -> tuple[Subject, Subject]:
 #
 # english = math では両方の名前が同じインスタンスを指し、15分と10分が同じ minutes に加わる。
 # Subject() を科目ごとに呼ぶと、片方の minutes を変えてももう片方は変わらない。
+# int("欠席") は整数に変換できず ValueError が出るため、except 内の continue で飛ばす。
+# int("-3") は整数の -3 を返す。学習時間に負数を使えないので、if minutes < 0 で飛ばす。
 # 模範解答ここまで
